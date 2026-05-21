@@ -1,0 +1,114 @@
+// Midnight Brew - Prisma Schema
+// PostgreSQL database with full relational models
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// =============================================
+// Enums
+// =============================================
+
+enum Role {
+  ADMIN
+  USER
+}
+
+enum ReservationStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+}
+
+enum MenuCategory {
+  ESPRESSO
+  COLD_BREW
+  PASTRIES
+}
+
+// =============================================
+// Models
+// =============================================
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  passwordHash String   @map("password_hash")
+  role         Role     @default(USER)
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  // Relations
+  reservations Reservation[]
+  blogs        Blog[]
+
+  @@map("users")
+}
+
+model MenuItem {
+  id          String       @id @default(cuid())
+  title       String
+  description String
+  price       Int          // Price in VND (e.g., 65000)
+  category    MenuCategory
+  tag         String       @default("")
+  image       String       @default("")
+  isAvailable Boolean      @default(true) @map("is_available")
+  createdAt   DateTime     @default(now()) @map("created_at")
+  updatedAt   DateTime     @updatedAt @map("updated_at")
+
+  @@index([category])
+  @@index([isAvailable])
+  @@map("menu_items")
+}
+
+model Blog {
+  id        String   @id @default(cuid())
+  title     String
+  slug      String   @unique
+  excerpt   String   @default("")
+  content   String   @db.Text
+  category  String
+  image     String   @default("")
+  published Boolean  @default(false)
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  // Relations - Blog belongs to an author (User)
+  authorId String @map("author_id")
+  author   User   @relation(fields: [authorId], references: [id], onDelete: Cascade)
+
+  @@index([slug])
+  @@index([published])
+  @@index([authorId])
+  @@map("blogs")
+}
+
+model Reservation {
+  id         String            @id @default(cuid())
+  name       String
+  email      String
+  phone      String
+  date       String            // Format: YYYY-MM-DD
+  timeSlot   String            @map("time_slot")
+  guestCount Int               @default(2) @map("guest_count")
+  note       String            @default("")
+  status     ReservationStatus @default(PENDING)
+  createdAt  DateTime          @default(now()) @map("created_at")
+  updatedAt  DateTime          @updatedAt @map("updated_at")
+
+  // Relations - Reservation belongs to a user (optional, guests can book without account)
+  userId String? @map("user_id")
+  user   User?   @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([status])
+  @@index([date])
+  @@index([userId])
+  @@map("reservations")
+}
