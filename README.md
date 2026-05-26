@@ -1,8 +1,8 @@
 # Midnight Brew ☕ - Hệ thống Quản lý & Website Quán Cà phê Fullstack
 
-**Midnight Brew** là một dự án website giới thiệu thương hiệu và hệ thống quản lý quán cà phê toàn diện (Fullstack), được xây dựng theo phong cách quán cà phê đêm Nhật Bản tối giản (**Minimal Japanese Night Cafe**). Dự án sở hữu giao diện người dùng đậm chất điện ảnh (cinematic), mượt mà, đồng thời tích hợp đầy đủ hệ thống quản trị chuyên nghiệp ở phía sau.
+**Midnight Brew** là một dự án website giới thiệu thương hiệu và hệ thống quản lý quán cà phê toàn diện, được xây dựng theo phong cách quán cà phê đêm Nhật Bản tối giản (**Minimal Japanese Night Cafe**). Dự án sở hữu giao diện người dùng đậm chất điện ảnh, mượt mà, đồng thời tích hợp đầy đủ hệ thống quản trị chuyên nghiệp ở phía sau.
 
-Dự án này được thiết kế như một sản phẩm chuẩn production, hoàn hảo cho mục đích học tập, phỏng vấn và chứng minh năng lực phát triển ứng dụng web fullstack hiện đại.
+Dự án này được thiết kế như một sản phẩm chuẩn production
 
 ---
 
