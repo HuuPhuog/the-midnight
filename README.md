@@ -2,8 +2,6 @@
 
 **Midnight Brew** là một dự án website giới thiệu thương hiệu và hệ thống quản lý quán cà phê toàn diện, được xây dựng theo phong cách quán cà phê đêm Nhật Bản tối giản (**Minimal Japanese Night Cafe**). Dự án sở hữu giao diện người dùng đậm chất điện ảnh, mượt mà, đồng thời tích hợp đầy đủ hệ thống quản trị chuyên nghiệp ở phía sau.
 
-Dự án này được thiết kế như một sản phẩm chuẩn production
-
 ---
 
 ## 📌 Ý nghĩa đồ án
